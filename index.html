@@ -235,5 +235,77 @@ if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='f'&&window.fbq)fbq('track','Lead');},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.fbq)fbq('track','Contact');},true);
 </script>
+<!-- AI chat widget: "هبة" -->
+<div id="hb" class="hb" dir="rtl">
+<style>
+.hb-btn{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--m);color:#fff;font:800 16px Almarai,Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer}
+.hb-btn svg{width:22px;height:22px}
+.hb-btn .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.3)}
+.hb-p{position:fixed;right:18px;bottom:84px;z-index:11;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden;font-family:Almarai,Tahoma,sans-serif}
+.hb-p[hidden]{display:none}
+.hb-h{background:var(--m);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.hb-h img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.hb-h b{display:block;font-size:16px}.hb-h small{opacity:.85;font-size:12px}
+.hb-x{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.hb-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf7f2}
+.hb-b{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.hb-a{background:#fff;border:1px solid #eadfcf;align-self:flex-start;border-bottom-right-radius:4px}
+.hb-u{background:var(--m);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+.hb-wa{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#25a244;color:#fff;font-weight:800;text-decoration:none}
+.hb-ty{align-self:flex-start;color:#7a6e60;font-size:13px}
+.hb-c{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0;background:#faf7f2}
+.hb-c button{border:1.5px solid var(--m);background:#fff;color:var(--m);border-radius:999px;padding:6px 12px;font:700 13px Almarai,Tahoma,sans-serif;cursor:pointer;min-height:36px}
+.hb-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee;background:#fff}
+.hb-f input{flex:1;min-height:44px;border:1.5px solid #ddd;border-radius:12px;padding:0 12px;font:15px Almarai,Tahoma,sans-serif}
+.hb-f button{min-width:52px;min-height:44px;border:0;border-radius:12px;background:var(--m);color:#fff;font-weight:800;cursor:pointer}
+.hb-n{font-size:11px;color:#8a7f72;text-align:center;padding:0 12px 8px;background:#fff}
+@media(max-width:560px){.hb-p{right:12px;bottom:80px}.hb-btn{right:12px;bottom:14px}}
+</style>
+<button class="hb-btn" id="hbOpen" type="button" aria-expanded="false" aria-controls="hbPanel"><span class="dot" aria-hidden="true"></span>اسأل هبة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+<section class="hb-p" id="hbPanel" hidden aria-label="محادثة مع مساعدة العيادة">
+<div class="hb-h"><img src="icon_gold.png" alt=""><div><b>هبة · مساعدة العيادة</b><small>مساعدة ذكية · بترد 24 ساعة</small></div><button class="hb-x" id="hbClose" type="button" aria-label="إغلاق">×</button></div>
+<div class="hb-m" id="hbMsgs" aria-live="polite"></div>
+<div class="hb-c" id="hbChips"><button type="button">شو أسعاركم؟</button><button type="button">تصميم الابتسامة</button><button type="button">العروض</button><button type="button">بدي احجز موعد</button></div>
+<form class="hb-f" id="hbForm"><label for="hbIn" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label><input id="hbIn" autocomplete="off" placeholder="اكتب سؤالك هون…" maxlength="600"><button type="submit" aria-label="إرسال">إرسال</button></form>
+<div class="hb-n">مساعدة ذكية، والمواعيد بيأكدها فريق العيادة.</div>
+</section>
+<script>
+(function(){
+var WA='963956161817',panel=document.getElementById('hbPanel'),box=document.getElementById('hbMsgs'),inp=document.getElementById('hbIn'),openB=document.getElementById('hbOpen');
+var hist=[],busy=false,offline=false,started=false;
+function add(cls,t){var d=document.createElement('div');d.className='hb-b '+cls;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function waBtn(msg,label){var a=document.createElement('a');a.className='hb-wa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);a.textContent=label||'أكّد على واتساب';a.addEventListener('click',function(){if(window.fbq)fbq('track','Lead')});box.appendChild(a);box.scrollTop=box.scrollHeight}
+function open(){panel.hidden=false;openB.setAttribute('aria-expanded','true');if(!started){started=true;var g='أهلين فيك بعيادة الدكتور محمد العويص 👋\nأنا هبة، المساعدة الذكية للعيادة. اسألني عن أي شي بخص أسنانك: الأسعار، تصميم الابتسامة، الزراعة، التقويم، التبييض، أو الحجز.';add('hb-a',g);hist.push({role:'assistant',content:g})}setTimeout(function(){inp.focus()},50)}
+openB.addEventListener('click',function(){panel.hidden?open():(panel.hidden=true,openB.setAttribute('aria-expanded','false'))});
+document.getElementById('hbClose').addEventListener('click',function(){panel.hidden=true;openB.setAttribute('aria-expanded','false');openB.focus()});
+document.getElementById('hbChips').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')send(e.target.textContent)});
+document.getElementById('hbForm').addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(t){inp.value='';send(t)}});
+function show(reply){var m=reply.match(/\[\[BOOK\|([^\]]*)\]\]/);var text=reply.replace(/\[\[BOOK\|[^\]]*\]\]/,'').trim();if(text)add('hb-a',text);hist.push({role:'assistant',content:reply});
+ if(m){var p=m[1].split('|');var msg='مرحباً، بدي احجز موعد بعيادة الدكتور محمد العويص\nالاسم: '+(p[0]||'')+'\nالخدمة: '+(p[1]||'')+'\nنوع الموعد: '+(p[2]||'بالعيادة')+'\nالموعد المفضل: '+(p[3]||'أقرب موعد')+'\n(من المحادثة على الموقع)';waBtn(msg)}}
+function send(t){if(busy)return;if(!started)open();add('hb-u',t);hist.push({role:'user',content:t});
+ if(offline){show(local(t));return}
+ busy=true;var ty=document.createElement('div');ty.className='hb-ty';ty.textContent='هبة عم تكتب…';box.appendChild(ty);box.scrollTop=box.scrollHeight;
+ fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-16)})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){ty.remove();busy=false;if(x.j&&x.j.reply){show(x.j.reply)}else{offline=true;show(local(t))}})
+ .catch(function(){ty.remove();busy=false;offline=true;show(local(t))});}
+// Built-in answers, used when the AI service is not available
+function local(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>-1)return true;return false}
+ if(has('احجز','حجز','موعد','بدي اجي'))return 'تكرم عينك. أسرع طريقة: عبّي نموذج الحجز بالصفحة، أو ابعتلنا على واتساب 0956161817 وفريقنا بيأكدلك الموعد بنفس اليوم.\nالاستشارة بالعيادة بـ 2$ بس، والأونلاين بالفيديو مجانية هلق.\n[[BOOK|||بالعيادة|أقرب موعد]]';
+ if(has('ابتسام','فينير','قشور','هوليود','لومينير'))return 'تصميم الابتسامة (16 سن شامل العلاجات): 845$ كاش أو 1200$ أقساط (مقدم 600$ والباقي 100$ بالشهر).\nبأول زيارة منعملك تصميم رقمي وبتشوف شكلها قبل ما تبلّش، وبالزيارة التانية بتستلمها جاهزة.\nبتحب نحجزلك استشارة؟';
+ if(has('زراع','زرع','سن مفقود','ضرس مقلوع'))return 'زراعة السن بـ 250$، وزراعة العظم أو رفع الجيوب 190$ إذا احتاجت الحالة. د. نزيه مختص بالجراحة والزراعة.\nالسعر النهائي بيتحدد بعد الفحص، والاستشارة بـ 2$. بتحب نحجزلك؟';
+ if(has('تقويم','شفاف','اسنان معوج','ازدحام'))return 'التقويم الشفاف: 700$ كاش أو 900$ أقساط. التقويم المعدني من 400$.\nبالفحص بيحدد الطبيب المدة والخطة. بتحب نحجزلك استشارة بـ 2$؟';
+ if(has('تبييض','اصفر','صفار','تنظيف','جير'))return 'التنظيف من 10$، والتبييض بالليزر أو القوالب 50$ شامل التنظيف.\nبتحب نحجزلك موعد؟';
+ if(has('عصب','حشو','تسوس','وجع','الم','ضرس'))return 'علاج العصب والحشوات من 15$، وعلاج العصب شامل الحشوة 50$.\nإذا في وجع قوي أو تورم، اتصل فوراً على 0956161817. بدك نحجزلك أقرب موعد؟';
+ if(has('تاج','تيجان','طقم','زيركون','تركيب'))return 'التيجان من 40$، الزيركون 75$، وطقم كامل للفك 350$.\nبتحب نحجزلك استشارة بـ 2$ لنشوف شو بيناسبك؟';
+ if(has('عرض','عروض','باكج','عائل','خصم','اطفال','ولاد'))return 'عنا باكج العائلة: 400$ بالسنة للزوجين وكل الأطفال (فحص، حشوات، عصب، خلع، تبييض، تنظيف مرتين، وعلاجات الأطفال). ما بيشمل التركيبات والزراعة والتقويم.\nوالاستشارة لأول زيارة بـ 2$، والأونلاين مجانية هلق.';
+ if(has('سعر','اسعار','كم','بكم','تكلف'))return 'أهم أسعارنا:\n• تصميم الابتسامة 845$ كاش أو 1200$ أقساط\n• الزراعة 250$ للسن\n• التقويم الشفاف 700$\n• التبييض 50$ شامل التنظيف\n• علاج العصب من 15$\nوالاستشارة بـ 2$ بس. عن أي خدمة بتحب تعرف أكتر؟';
+ if(has('وين','عنوان','موقع','مكان','خريطه'))return 'العيادة بدمشق · جديدة عرطوز. الخريطة: https://maps.app.goo.gl/KXwctKdZtHNaBJFM9\nفاتحين يومياً من 11 الصبح لـ 9 المسا.';
+ if(has('دوام','ساع','فاتح','وقت'))return 'فاتحين يومياً من 11 الصبح لـ 9 المسا. والاستشارة الأونلاين من 7 لـ 10 المسا.';
+ if(has('اونلاين','فيديو','برا','مسافر'))return 'الاستشارة الأونلاين بالفيديو مع د. محمد العويص مجانية هلق (سعرها 10$)، يومياً من 7 لـ 10 المسا على Google Meet. جهّز صور لأسنانك من قدام ومن الجنب.\nبتحب نحجزلك؟\n[[BOOK|||أونلاين|من 7 لـ 10 المسا]]';
+ return 'سؤال حلو. لحتى نعطيك جواب دقيق، الأفضل يشوفك الطبيب. الاستشارة بـ 2$ بالعيادة، أو أونلاين مجانية هلق.\nأو احكينا مباشرة على واتساب 0956161817.\n[[BOOK|||بالعيادة|أقرب موعد]]';}
+})();
+</script>
+</div>
 </body>
 </html>
