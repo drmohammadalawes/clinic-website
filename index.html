@@ -383,5 +383,76 @@ function local0(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;
 })();
 </script>
 </div>
+<div id="rw" dir="rtl"><style>
+.rw-btn{position:fixed;left:18px;bottom:84px;z-index:9;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#980B1B,#c4192d);color:#fff;font:800 15px Almarai,Tahoma,sans-serif;box-shadow:0 8px 22px rgba(152,11,27,.45);cursor:pointer;animation:rwp 2.4s infinite}
+.rw-btn .gi{font-size:24px;display:inline-block;animation:rws 2.4s infinite}
+@keyframes rwp{0%,100%{box-shadow:0 8px 22px rgba(152,11,27,.45),0 0 0 0 rgba(212,176,90,.7)}50%{box-shadow:0 8px 22px rgba(152,11,27,.45),0 0 0 10px rgba(212,176,90,0)}}
+@keyframes rws{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(14deg)}95%{transform:rotate(-8deg)}}
+.rw-tip{position:fixed;left:18px;bottom:142px;z-index:9;background:#fff;color:#3a2f25;border:2px solid #d4b05a;border-radius:14px;padding:8px 12px;font:700 14px Almarai,Tahoma,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.15);max-width:220px}
+.rw-tip[hidden]{display:none}
+.rw-o{position:fixed;inset:0;z-index:20;background:rgba(20,8,10,.72);display:grid;place-items:center;padding:16px}
+.rw-o[hidden]{display:none}
+.rw-m{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:44px 22px 22px;text-align:center;font-family:Almarai,Tahoma,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.rw-x{position:absolute;top:8px;left:10px;border:0;background:transparent;font-size:28px;cursor:pointer;min-width:44px;min-height:44px;color:#555}
+.rw-m h3{margin:0 0 6px;color:#980B1B;font-size:22px}
+.rw-m p{margin:0 0 14px;color:#4a3f35;line-height:1.7}
+.rw-box{font-size:96px;line-height:1;margin:6px 0 14px;display:inline-block;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(152,11,27,.3))}
+.rw-box.sh{animation:rwk .9s ease-in-out}
+@keyframes rwk{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-10deg) scale(1.15)}80%{transform:rotate(8deg) scale(1.2)}}
+.rw-go{border:0;border-radius:14px;min-height:52px;padding:0 26px;background:#980B1B;color:#fff;font:800 17px Almarai,Tahoma,sans-serif;cursor:pointer}
+.rw-card{border:2px dashed #d4b05a;border-radius:18px;padding:18px 14px;background:#fffaf0;animation:rwin .5s ease-out}
+@keyframes rwin{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.rw-card img{height:54px;max-width:100%;object-fit:contain;margin-bottom:6px}
+.rw-card .t{font-size:15px;color:#3a2f25;margin:0}
+.rw-card .pz{font-size:21px;font-weight:800;color:#980B1B;margin:8px 0;line-height:1.5}
+.rw-card .cd{display:inline-block;direction:ltr;background:#111;color:#d4b05a;font-weight:800;letter-spacing:2px;border-radius:10px;padding:6px 14px;margin:4px 0 8px}
+.rw-card .ad{font-size:13px;color:#5a4f45;margin:4px 0 0;line-height:1.6}
+.rw-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;background:#25a244;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.rw-n{font-size:12px;color:#7a6e60;margin-top:10px}
+.rw-cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
+.rw-cf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:rwf 1.8s ease-in forwards}
+@keyframes rwf{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rw-btn,.rw-btn .gi,.rw-box.sh,.rw-card,.rw-cf i{animation:none}}
+</style>
+<div class="rw-tip" id="rwTip" hidden>عندك هدية من العيادة! 🎁 افتح صندوق المكافآت</div>
+<button class="rw-btn" id="rwOpen" type="button" aria-haspopup="dialog"><span class="gi" aria-hidden="true">🎁</span>صندوق المكافآت</button>
+<div class="rw-o" id="rwO" hidden role="dialog" aria-modal="true" aria-labelledby="rwT"><div class="rw-m"><div class="rw-cf" id="rwCf"></div>
+<button class="rw-x" id="rwX" type="button" aria-label="إغلاق">×</button>
+<div id="rwS1"><h3 id="rwT">صندوق المكافآت 🎁</h3><p>كل زائر إله فرصة وحدة يفتح الصندوق ويربح جائزة من عيادة الدكتور محمد العويص. جرّب حظك!</p>
+<div class="rw-box" id="rwBox" aria-hidden="true">🎁</div><br><button class="rw-go" id="rwGo" type="button">افتح الصندوق</button></div>
+<div id="rwS2" hidden></div>
+</div></div>
+<script>
+(function(){
+var P=[['استشارة مجانية لشخصين',2],['تنظيف لثة مجاني لمرافق',1],['بوليشينغ وإزالة تصبغات مجاني لمرافق',1],['استشارة مجانية مع تصوير أشعة للأسنان لأطفالكم',1],['خصم 30% على معالجات أحد أقربائكم',1],['علاج تسوس وحشوة دائمة لسن واحد لمرافق',1],['تبييض + تنظيف + تلميع بالليزر لمرافق مجاناً',1]];
+var K='aw_reward_v1',o=document.getElementById('rwO'),b=document.getElementById('rwOpen'),tip=document.getElementById('rwTip');
+function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function put(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+function pick(){var t=0,i;for(i=0;i<P.length;i++)t+=P[i][1];var r=Math.random()*t;for(i=0;i<P.length;i++){r-=P[i][1];if(r<0)return P[i][0]}return P[0][0]}
+function code(){var c='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return 'AW-'+c}
+function conf(){var f=document.getElementById('rwCf'),cl=['#980B1B','#d4b05a','#111','#c4192d','#f4d58d'];f.innerHTML='';for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cl[i%5];e.style.animationDelay=(Math.random()*.5)+'s';f.appendChild(e)}}
+function show(w,fresh){var s=document.getElementById('rwS2'),lg=(document.querySelector('.top img')||{}).src||'';
+document.getElementById('rwS1').hidden=true;s.hidden=false;s.innerHTML='';
+var c=document.createElement('div');c.className='rw-card';
+if(lg){var im=document.createElement('img');im.src=lg;im.alt='عيادة الدكتور محمد العويص';c.appendChild(im)}
+var t=document.createElement('p');t.className='t';t.textContent=(fresh?'مبروك! ':'جائزتك محفوظة: ')+'ربحت مع الدكتور محمد العويص';c.appendChild(t);
+var z=document.createElement('p');z.className='pz';z.textContent=w.p;c.appendChild(z);
+var d=document.createElement('span');d.className='cd';d.textContent=w.c;c.appendChild(d);
+var a=document.createElement('p');a.className='ad';a.textContent='جديدة عرطوز البلد، تقاطع شارع الكنيسة مع شارع الجلاء · 0956161817 - 0993798405';c.appendChild(a);
+s.appendChild(c);
+var l=document.createElement('a');l.className='rw-wa';l.target='_blank';l.rel='noopener';l.textContent='احجز واستلم جائزتك على واتساب';
+l.href='https://wa.me/963956161817?text='+encodeURIComponent('مرحبا، ربحت من صندوق المكافآت بالموقع: '+w.p+'\nكود الجائزة: '+w.c+'\nبدي احجز موعد لأستلمها.');
+l.addEventListener('click',function(){if(window.fbq)fbq('track','Lead')});s.appendChild(l);
+var n=document.createElement('p');n.className='rw-n';n.textContent='جائزة وحدة لكل زائر. ابعت الكود على واتساب، وفريق العيادة بيأكدلك موعد استلامها.';s.appendChild(n);
+if(fresh)conf()}
+function openM(){o.hidden=false;tip.hidden=true;try{sessionStorage.setItem('aw_tip','1')}catch(e){}var w=get();if(w)show(w,false);document.getElementById('rwX').focus()}
+function close(){o.hidden=true;b.focus()}
+b.addEventListener('click',openM);document.getElementById('rwX').addEventListener('click',close);
+o.addEventListener('click',function(e){if(e.target===o)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close()});
+function go(){var bx=document.getElementById('rwBox'),g=document.getElementById('rwGo');if(g.disabled)return;g.disabled=true;bx.classList.add('sh');setTimeout(function(){var w={p:pick(),c:code()};put(w);show(w,true)},950)}
+document.getElementById('rwGo').addEventListener('click',go);document.getElementById('rwBox').addEventListener('click',go);
+setTimeout(function(){var seen=false;try{seen=sessionStorage.getItem('aw_tip')}catch(e){}if(!seen&&o.hidden&&!get()){tip.hidden=false;setTimeout(function(){tip.hidden=true},7000)}},6000);
+})();
+</script></div>
 </body>
 </html>
