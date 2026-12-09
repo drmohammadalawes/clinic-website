@@ -131,11 +131,11 @@ a{color:inherit}
 .op h2{color:#fff}.op .k{color:#d4b05a}
 .op .vw{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:2px solid #980B1B;background:#000;aspect-ratio:16/9}
 .op video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
-.op p{color:#d9d2c6;max-width:640px}
+.op p{color:#d9d2c6;max-width:640px}.op .opg{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.op .opg{grid-template-columns:1fr}}
 </style><div class="w">
 <p class="k">من لحظاتنا</p><h2>حفل الافتتاح</h2>
 <p style="margin:10px 0 22px">ليلة افتتاح عيادة الدكتور محمد العويص بجديدة عرطوز البلد، مع أهلنا وأحبابنا. شكراً لكل حدا شاركنا فرحتنا.</p>
-<div class="vw"><video controls playsinline preload="none" poster="media/opening.jpg" aria-label="فيديو حفل افتتاح العيادة"><source src="media/opening.mp4" type="video/mp4"></video></div>
+<div class="opg"><div class="vw"><video controls playsinline preload="none" poster="media/opening.jpg" aria-label="فيديو حفل افتتاح العيادة"><source src="media/opening.mp4" type="video/mp4"></video></div><div class="vw"><video controls playsinline preload="none" poster="media/opening2.jpg" aria-label="فيديو تاني من حفل الافتتاح"><source src="media/opening2.mp4" type="video/mp4"></video></div></div>
 </div></section>
 
 <section id="events" class="ev"><style>
@@ -408,7 +408,7 @@ function local0(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;
 .rw-card .cd{display:inline-block;direction:ltr;background:#111;color:#d4b05a;font-weight:800;letter-spacing:2px;border-radius:10px;padding:6px 14px;margin:4px 0 8px}
 .rw-card .ad{font-size:13px;color:#5a4f45;margin:4px 0 0;line-height:1.6}
 .rw-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;background:#25a244;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
-.rw-n{font-size:12px;color:#7a6e60;margin-top:10px}
+.rw-card .vd{font-size:14px;font-weight:700;color:#3a2f25;margin:2px 0 4px}.rw-card .vx{color:#c4192d;font-weight:800;margin:4px 0}.rw-n{font-size:12px;color:#7a6e60;margin-top:10px}
 .rw-cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
 .rw-cf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:rwf 1.8s ease-in forwards}
 @keyframes rwf{to{transform:translateY(520px) rotate(540deg);opacity:0}}
@@ -428,6 +428,7 @@ var P=[['استشارة مجانية لشخصين',2],['تنظيف لثة مجا
 var K='aw_reward_v1',o=document.getElementById('rwO'),b=document.getElementById('rwOpen'),tip=document.getElementById('rwTip');
 function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
 function put(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+function fd(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}var DAY=864e5,VAL=30;
 function pick(){var t=0,i;for(i=0;i<P.length;i++)t+=P[i][1];var r=Math.random()*t;for(i=0;i<P.length;i++){r-=P[i][1];if(r<0)return P[i][0]}return P[0][0]}
 function code(){var c='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return 'AW-'+c}
 function conf(){var f=document.getElementById('rwCf'),cl=['#980B1B','#d4b05a','#111','#c4192d','#f4d58d'];f.innerHTML='';for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cl[i%5];e.style.animationDelay=(Math.random()*.5)+'s';f.appendChild(e)}}
@@ -438,18 +439,19 @@ if(lg){var im=document.createElement('img');im.src=lg;im.alt='عيادة الد�
 var t=document.createElement('p');t.className='t';t.textContent=(fresh?'مبروك! ':'جائزتك محفوظة: ')+'ربحت مع الدكتور محمد العويص';c.appendChild(t);
 var z=document.createElement('p');z.className='pz';z.textContent=w.p;c.appendChild(z);
 var d=document.createElement('span');d.className='cd';d.textContent=w.c;c.appendChild(d);
+if(!w.t){w.t=Date.now();put(w)}var ex=w.t+VAL*DAY,exp=Date.now()>ex;var v=document.createElement('p');v.className='vd';v.textContent='تاريخ الربح: '+fd(w.t)+' · صالحة لغاية: '+fd(ex);c.appendChild(v);if(exp){var xx=document.createElement('p');xx.className='vx';xx.textContent='انتهت صلاحية هالجائزة.';c.appendChild(xx)}
 var a=document.createElement('p');a.className='ad';a.textContent='جديدة عرطوز البلد، تقاطع شارع الكنيسة مع شارع الجلاء · 0956161817 - 0993798405';c.appendChild(a);
 s.appendChild(c);
 var l=document.createElement('a');l.className='rw-wa';l.target='_blank';l.rel='noopener';l.textContent='احجز واستلم جائزتك على واتساب';
-l.href='https://wa.me/963956161817?text='+encodeURIComponent('مرحبا، ربحت من صندوق المكافآت بالموقع: '+w.p+'\nكود الجائزة: '+w.c+'\nبدي احجز موعد لأستلمها.');
+l.href='https://wa.me/963956161817?text='+encodeURIComponent('مرحبا، ربحت من صندوق المكافآت بالموقع: '+w.p+'\nكود الجائزة: '+w.c+'\nتاريخ الربح: '+fd(w.t)+' · صالحة لغاية: '+fd(w.t+VAL*DAY)+'\nبدي احجز موعد لأستلمها.');
 l.addEventListener('click',function(){if(window.fbq)fbq('track','Lead')});s.appendChild(l);
-var n=document.createElement('p');n.className='rw-n';n.textContent='جائزة وحدة لكل زائر. ابعت الكود على واتساب، وفريق العيادة بيأكدلك موعد استلامها.';s.appendChild(n);
+var n=document.createElement('p');n.className='rw-n';n.textContent='الجائزة صالحة لمدة 30 يوم من تاريخ الربح، وجائزة وحدة لكل زائر. ابعت الكود على واتساب، وفريق العيادة بيأكدلك موعد استلامها.';s.appendChild(n);
 if(fresh)conf()}
 function openM(){o.hidden=false;tip.hidden=true;try{sessionStorage.setItem('aw_tip','1')}catch(e){}var w=get();if(w)show(w,false);document.getElementById('rwX').focus()}
 function close(){o.hidden=true;b.focus()}
 b.addEventListener('click',openM);document.getElementById('rwX').addEventListener('click',close);
 o.addEventListener('click',function(e){if(e.target===o)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close()});
-function go(){var bx=document.getElementById('rwBox'),g=document.getElementById('rwGo');if(g.disabled)return;g.disabled=true;bx.classList.add('sh');setTimeout(function(){var w={p:pick(),c:code()};put(w);show(w,true)},950)}
+function go(){var bx=document.getElementById('rwBox'),g=document.getElementById('rwGo');if(g.disabled)return;g.disabled=true;bx.classList.add('sh');setTimeout(function(){var w={p:pick(),c:code(),t:Date.now()};put(w);show(w,true)},950)}
 document.getElementById('rwGo').addEventListener('click',go);document.getElementById('rwBox').addEventListener('click',go);
 setTimeout(function(){var seen=false;try{seen=sessionStorage.getItem('aw_tip')}catch(e){}if(!seen&&o.hidden&&!get()){tip.hidden=false;setTimeout(function(){tip.hidden=true},7000)}},6000);
 })();
