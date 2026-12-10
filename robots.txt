@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://drmohammadalawesdental.com/sitemap.xml
+
+Disallow: /social/
