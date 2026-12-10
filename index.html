@@ -203,6 +203,47 @@ a{color:inherit}
 <p><a href="https://instagram.com/dr_joudyhamo" target="_blank" rel="noopener">حسابها على إنستغرام ←</a></p><h4>فيديوهات</h4><video src="media/joudy1.mp4" poster="media/joudy1.jpg" controls playsinline preload="none" style="display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:6px auto 0;border-radius:14px;background:#000"></video><a class="btn ddb" href="https://wa.me/963956161817?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%85%D8%B9%20%D8%AF.%20%D8%AC%D9%88%D8%AF%D9%8A">احجز مع د. جودي</a></dialog><script>(function(){document.querySelectorAll('.dr .d[data-dlg]').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById(b.dataset.dlg);if(d&&d.showModal){d.showModal()}else if(d){d.setAttribute('open','')}})});document.querySelectorAll('.dd').forEach(function(d){d.querySelector('.ddx').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open')});d.addEventListener('close',function(){d.querySelectorAll('video').forEach(function(v){v.pause()})});d.addEventListener('click',function(e){if(e.target===d)d.close()})})})();</script></div>
 </section>
 
+<section id="rate" class="rt"><style>
+.rt{padding:clamp(40px,6vw,70px) 0;background:#fff}
+.rtb{max-width:620px;margin:0 auto;background:var(--c);border:2px solid var(--line);border-radius:22px;padding:24px 20px;text-align:center}
+.rtb h2{color:var(--m);font-size:clamp(24px,3.4vw,32px)}
+.rtb p.s{color:var(--mute);margin:6px 0 14px}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:4px 0 6px}
+.stars button{all:unset;cursor:pointer;font-size:42px;line-height:1;color:#d8cdb8;min-width:48px;min-height:48px;display:grid;place-items:center;transition:transform .12s,color .12s}
+.stars button.on{color:#e0a92b}.stars button:active{transform:scale(1.2)}
+.rtl{min-height:24px;font-weight:700;color:var(--m)}
+.rtf{display:none;flex-direction:column;gap:10px;margin-top:12px;text-align:right}
+.rtf.on{display:flex}
+.rtf input,.rtf textarea{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;width:100%}
+.rtf textarea{min-height:96px;resize:vertical}
+.rtf .go{border:0;border-radius:12px;background:#25a244;color:#fff;font-weight:800;padding:14px;font-size:17px;cursor:pointer}
+.rtd{display:none;margin-top:14px}.rtd.on{display:block}
+.rtd a{display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--m);color:var(--m);font-weight:800;border-radius:12px;padding:10px 18px;text-decoration:none}
+.rtn{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<div class="w"><div class="rtb">
+<h2>⭐ رأيك يهمّنا</h2>
+<p class="s">زرتنا أو تعالجت عنا؟ قلّنا كيف كانت تجربتك، كلمتك بتفرق معنا.</p>
+<div class="stars" id="rtS" role="radiogroup" aria-label="تقييمك للعيادة"></div>
+<div class="rtl" id="rtL">اختار عدد النجوم</div>
+<form class="rtf" id="rtF">
+<input id="rtN" type="text" placeholder="اسمك (اختياري)" autocomplete="name">
+<textarea id="rtC" placeholder="شو عجبك؟ وشو بدك نحسّن؟" required></textarea>
+<button class="go" type="submit">ابعت رأيك عالواتساب 💬</button>
+<p class="rtn">بينفتح الواتساب ورسالتك جاهزة، بس اكبس إرسال.</p>
+</form>
+<div class="rtd" id="rtD"><b>شكراً إلك 🌹 رأيك وصلنا.</b><br>وإذا حابب تساعد غيرك يلاقينا، شارك تجربتك على غوغل كمان:<br><a href="https://maps.app.goo.gl/qtRiU4EeSMzmcbVc7" target="_blank" rel="noopener">قيّمنا على خرائط Google ⭐</a></div>
+</div></div>
+<script>(function(){var S=document.getElementById('rtS'),L=document.getElementById('rtL'),F=document.getElementById('rtF'),D=document.getElementById('rtD'),v=0,
+W=['','زعلانين إنها ما كانت منيحة 😔','بدنا نعرف شو ما عجبك','منيحة، وبدنا نوصل للأحسن','حلو كتير، شكراً إلك 😊','ممتازة! فرّحتنا 🤩'];
+for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',n+' نجوم');
+b.onclick=function(){v=n;[].forEach.call(S.children,function(x,j){x.classList.toggle('on',j<n);x.setAttribute('aria-checked',j===n-1)});L.textContent=W[n];F.classList.add('on');D.classList.remove('on');document.getElementById('rtC').focus()};S.appendChild(b)})(i)}
+F.onsubmit=function(e){e.preventDefault();var n=document.getElementById('rtN').value.trim(),c=document.getElementById('rtC').value.trim();
+var t='رأيي بعيادة الدكتور محمد العويص\nالتقييم: '+'⭐'.repeat(v)+' ('+v+'/5)'+(n?'\nالاسم: '+n:'')+'\n'+c;
+try{if(window.fbq)fbq('track','Contact')}catch(_){}
+window.open('https://wa.me/963956161817?text='+encodeURIComponent(t),'_blank');F.classList.remove('on');D.classList.add('on')}})();</script>
+</section>
+
 <section id="faq" class="fq"><style>
 .fq{padding:clamp(40px,6vw,72px) 0;background:#fff}.fq .fl{max-width:820px}
 .fq details{border:1.5px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 16px;background:#fff}
@@ -280,7 +321,7 @@ form button{font:inherit;font-weight:800;font-size:18px;min-height:52px;border:0
 .ft .lg{background:var(--c);border-radius:12px;padding:8px 14px}.ft img{height:36px;width:auto;display:block}
 .fab{position:fixed;left:18px;bottom:18px;z-index:9;background:#25a244;color:#fff;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 </style>
-<div class="w"><div class="lg"><img src="img/logo.webp" alt=""></div><div class="sx big"><div><a class="ig" href="https://instagram.com/dr.mohammadalawes.official" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg></a><span>إنستغرام</span></div><div><a class="fb" href="https://www.facebook.com/profile.php?id=61596282517141" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg></a><span>فيسبوك</span></div><div><a class="sc" href="https://www.snapchat.com/add/dr_mohawes" target="_blank" rel="noopener" aria-label="سناب شات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c3.1 0 5.3 2.4 5.3 5.4 0 .8-.1 1.7-.1 2.4.5.2 1.1-.2 1.6-.2.5 0 1 .3 1 .8 0 .7-1.2 1-1.9 1.3-.3.1-.4.4-.3.7.7 1.6 2 2.9 3.6 3.3.3.1.4.4.2.7-.5.6-1.7.8-2.4.9-.2.3-.1 1-.6 1.1-.6.1-1.3-.2-2.2 0-1 .2-1.8 1.7-4.2 1.7s-3.2-1.5-4.2-1.7c-.9-.2-1.6.1-2.2 0-.5-.1-.4-.8-.6-1.1-.7-.1-1.9-.3-2.4-.9-.2-.3-.1-.6.2-.7 1.6-.4 2.9-1.7 3.6-3.3.1-.3 0-.6-.3-.7-.7-.3-1.9-.6-1.9-1.3 0-.5.5-.8 1-.8.5 0 1.1.4 1.6.2 0-.7-.1-1.6-.1-2.4 0-3 2.2-5.4 5.3-5.4z"/></svg></a><span>سناب شات</span></div></div><div class="fadr"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-left:4px"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>جديدة عرطوز البلد، تقاطع شارع الكنيسة مع شارع الجلاء، جنب مخبز البركة</span><a href="https://maps.app.goo.gl/qtRiU4EeSMzmcbVc7" target="_blank" rel="noopener">موقعنا على خرائط Google</a></div><a href="/privacy.html" style="color:#f4d58d;display:block;margin-bottom:6px">سياسة الخصوصية</a><span>© عيادة الدكتور محمد العويص، طبيب أسنان في جديدة عرطوز، دمشق · <span dir="ltr">Dr. Mohammad Al-Awes Dental Clinic</span> · بإشراف <a href="https://instagram.com/dr.mohawes" dir="ltr">@dr.mohawes</a></span></div>
+<div class="w"><div class="lg"><img src="img/logo.webp" alt=""></div><div class="sx big"><div><a class="ig" href="https://instagram.com/dr.mohammadalawes.official" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg></a><span>إنستغرام</span></div><div><a class="fb" href="https://www.facebook.com/profile.php?id=61596282517141" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg></a><span>فيسبوك</span></div><div><a class="sc" href="https://www.snapchat.com/add/dr_mohawes" target="_blank" rel="noopener" aria-label="سناب شات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c3.1 0 5.3 2.4 5.3 5.4 0 .8-.1 1.7-.1 2.4.5.2 1.1-.2 1.6-.2.5 0 1 .3 1 .8 0 .7-1.2 1-1.9 1.3-.3.1-.4.4-.3.7.7 1.6 2 2.9 3.6 3.3.3.1.4.4.2.7-.5.6-1.7.8-2.4.9-.2.3-.1 1-.6 1.1-.6.1-1.3-.2-2.2 0-1 .2-1.8 1.7-4.2 1.7s-3.2-1.5-4.2-1.7c-.9-.2-1.6.1-2.2 0-.5-.1-.4-.8-.6-1.1-.7-.1-1.9-.3-2.4-.9-.2-.3-.1-.6.2-.7 1.6-.4 2.9-1.7 3.6-3.3.1-.3 0-.6-.3-.7-.7-.3-1.9-.6-1.9-1.3 0-.5.5-.8 1-.8.5 0 1.1.4 1.6.2 0-.7-.1-1.6-.1-2.4 0-3 2.2-5.4 5.3-5.4z"/></svg></a><span>سناب شات</span></div></div><div class="fadr"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-left:4px"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>جديدة عرطوز البلد، تقاطع شارع الكنيسة مع شارع الجلاء، جنب مخبز البركة</span><a href="https://maps.app.goo.gl/qtRiU4EeSMzmcbVc7" target="_blank" rel="noopener">موقعنا على خرائط Google</a></div><a href="#rate" style="color:#f4d58d;display:block;margin-bottom:6px">⭐ رأيك يهمّنا</a><a href="/privacy.html" style="color:#f4d58d;display:block;margin-bottom:6px">سياسة الخصوصية</a><span>© عيادة الدكتور محمد العويص، طبيب أسنان في جديدة عرطوز، دمشق · <span dir="ltr">Dr. Mohammad Al-Awes Dental Clinic</span> · بإشراف <a href="https://instagram.com/dr.mohawes" dir="ltr">@dr.mohawes</a></span></div>
 <a class="btn fab" href="https://wa.me/963956161817" aria-label="راسلنا على واتساب">واتساب</a>
 </footer>
 
