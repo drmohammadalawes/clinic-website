@@ -277,7 +277,7 @@ form button{font:inherit;font-weight:800;font-size:18px;min-height:52px;border:0
 <label>رقم الهاتف<input id="p" required inputmode="tel" autocomplete="tel" dir="ltr"></label>
 <label>الخدمة<select id="sv"><option>استشارة وفحص</option><option>تصميم الابتسامة</option><option>زراعة الأسنان</option><option>تقويم الأسنان</option><option>تبييض وتنظيف</option><option>علاج عصب أو حشوة</option><option>علاج أطفال</option><option>باكج العائلة</option></select></label>
 <label>الطبيب<select id="dr"><option>أي طبيب متاح</option><option>د. نزيه</option><option>د. جودي</option></select></label>
-<label>اليوم<input id="d" type="date"></label>
+<label class="full">من وين عرفتونا؟<select id="src"><option value="">اختار…</option><option>إنستغرام</option><option>فيسبوك</option><option>سناب شات</option><option>تيك توك</option><option>غوغل أو الخرائط</option><option>صديق أو قريب</option><option>لافتة العيادة</option><option>مريض سابق عنا</option><option>غير ذلك</option></select></label><label>اليوم<input id="d" type="date"></label>
 <label>الوقت المفضّل<select id="t"><option>11 – 1 الظهر</option><option>1 – 3 العصر</option><option>3 – 6 المسا</option><option>6 – 9 المسا</option></select></label>
 <button class="full" type="submit">تأكيد الحجز</button>
 <div id="done" role="status"><b>تمام! بقيت خطوة وحدة.</b><p style="margin:6px 0 0">اضغط على الزر لترسل الحجز لواتساب العيادة، وفريقنا بيأكدلك الموعد.</p><a id="wa" class="btn" href="https://wa.me/963956161817">أرسل الحجز على واتساب</a></div>
@@ -336,7 +336,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   if(!v('n')||!v('p')){(v('n')?document.getElementById('p'):document.getElementById('n')).focus();return}
   const onl=document.querySelector('input[name=ct]:checked').value==='online';
-  const msg=`مرحباً، بدي احجز ${onl?'استشارة أونلاين (فيديو) مع':'موعد بعيادة'} الدكتور محمد العويص\nالاسم: ${v('n')}\nالهاتف: ${v('p')}\nالخدمة: ${v('sv')}\nالطبيب: ${v('dr')}\nاليوم: ${v('d')||'أقرب موعد'}\nالوقت: ${v('t')}`;
+  const msg=`مرحباً، بدي احجز ${onl?'استشارة أونلاين (فيديو) مع':'موعد بعيادة'} الدكتور محمد العويص\nالاسم: ${v('n')}\nالهاتف: ${v('p')}\nالخدمة: ${v('sv')}\nالطبيب: ${v('dr')}\nاليوم: ${v('d')||'أقرب موعد'}\nالوقت: ${v('t')}\nعرفتكم من: ${v('src')||'ما حدد'}`;
   wa.href='https://wa.me/963956161817?text='+encodeURIComponent(msg);
   done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'center'});
 });
@@ -563,5 +563,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden
 if(!seen()){setTimeout(function(){box.hidden=false;document.addEventListener('pointerdown',first,true);play()},1200)}
 })();</script>
 </div>
+<script>/* مصدر الزائر: أول مصدر بيوصل منه */
+(function(){var K='aw_src_v1',M={ig:'إنستغرام',instagram:'إنستغرام',fb:'فيسبوك',facebook:'فيسبوك',sc:'سناب شات',snapchat:'سناب شات',tt:'تيك توك',tiktok:'تيك توك',google:'غوغل أو الخرائط',maps:'غوغل أو الخرائط',wa:'واتساب',whatsapp:'واتساب',qr:'لافتة العيادة'};
+function get(){try{return localStorage.getItem(K)||''}catch(e){return ''}}
+var cur=get();if(!cur){var q=new URLSearchParams(location.search),s=(q.get('src')||q.get('utm_source')||'').toLowerCase(),r='';
+if(!s&&document.referrer){try{r=new URL(document.referrer).hostname}catch(e){}
+if(/instagram/.test(r))s='ig';else if(/facebook|fb\./.test(r))s='fb';else if(/google/.test(r))s='google';else if(/snapchat/.test(r))s='sc';else if(/tiktok/.test(r))s='tt';else if(/whatsapp|wa\.me/.test(r))s='wa'}
+if(s){cur=M[s]||s;try{localStorage.setItem(K,cur)}catch(e){}}}
+window.awSrc=function(){return get()||cur||''};
+document.addEventListener('DOMContentLoaded',function(){var sel=document.getElementById('src');if(sel&&cur){[].forEach.call(sel.options,function(o){if(o.text===cur)sel.value=o.value||o.text})}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/963956161817"]');if(!a||a.id==='wa')return;var s=window.awSrc();if(!s)return;
+var u=new URL(a.href),t=u.searchParams.get('text');if(t&&t.indexOf('عرفتكم من')>-1)return;u.searchParams.set('text',(t?t+'\n':'مرحباً 👋\n')+'(عرفتكم من: '+s+')');a.href=u.toString()},true);
+var wo=window.open;window.open=function(u){try{if(/wa\.me\/963956161817/.test(u)&&window.awSrc()){var x=new URL(u),t=x.searchParams.get('text')||'';if(t.indexOf('عرفتكم من')<0){x.searchParams.set('text',t+'\n(عرفتكم من: '+window.awSrc()+')');u=x.toString()}}}catch(e){}return wo.apply(window,[u].concat([].slice.call(arguments,1)))};
+})();</script>
 </body>
 </html>
