@@ -514,11 +514,12 @@ function local0(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;
 (function(){
 var P=[['استشارة مجانية لشخصين',2],['تنظيف لثة مجاني لمرافق',1],['بوليشينغ وإزالة تصبغات مجاني لمرافق',1],['استشارة مجانية مع تصوير أشعة للأسنان لأطفالكم',1],['خصم 30% على معالجات أحد أقربائكم',1],['علاج تسوس وحشوة دائمة لسن واحد لمرافق',1],['تبييض + تنظيف + تلميع بالليزر لمرافق مجاناً',1]];
 var K='aw_reward_v1',o=document.getElementById('rwO'),b=document.getElementById('rwOpen'),tip=document.getElementById('rwTip');
-function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
-function put(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+var TM=false;try{var q=new URLSearchParams(location.search).get('test');if(q==='1')localStorage.setItem('aw_test','1');if(q==='0')localStorage.removeItem('aw_test');TM=localStorage.getItem('aw_test')==='1';if(TM)localStorage.removeItem(K)}catch(e){}
+function get(){if(TM)return null;try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function put(v){if(TM)return;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
 function fd(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}var DAY=864e5,VAL=30;
 function pick(){var t=0,i;for(i=0;i<P.length;i++)t+=P[i][1];var r=Math.random()*t;for(i=0;i<P.length;i++){r-=P[i][1];if(r<0)return P[i][0]}return P[0][0]}
-function code(){var c='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return 'AW-'+c}
+function code(){var c='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return (TM?'TEST-':'AW-')+c}
 function conf(){var f=document.getElementById('rwCf'),cl=['#980B1B','#d4b05a','#111','#c4192d','#f4d58d'];f.innerHTML='';for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cl[i%5];e.style.animationDelay=(Math.random()*.5)+'s';f.appendChild(e)}}
 function show(w,fresh){var s=document.getElementById('rwS2'),lg=(document.querySelector('.top img')||{}).src||'';
 document.getElementById('rwS1').hidden=true;document.getElementById('rwF').hidden=true;s.hidden=false;s.innerHTML='';
@@ -532,7 +533,7 @@ var a=document.createElement('p');a.className='ad';a.textContent='جديدة ع�
 s.appendChild(c);
 var l=document.createElement('a');l.className='rw-wa';l.target='_blank';l.rel='noopener';l.textContent='احجز واستلم جائزتك على واتساب';
 l.href='https://wa.me/963956161817?text='+encodeURIComponent('مرحبا، ربحت من صندوق المكافآت بالموقع: '+w.p+'\nكود الجائزة: '+w.c+'\nتاريخ الربح: '+fd(w.t)+' · صالحة لغاية: '+fd(w.t+VAL*DAY)+'\nبدي احجز موعد لأستلمها.');
-l.addEventListener('click',function(){if(window.fbq)fbq('track','Lead')});s.appendChild(l);
+l.addEventListener('click',function(){if(window.fbq&&!TM)fbq('track','Lead')});s.appendChild(l);
 var n=document.createElement('p');n.className='rw-n';n.textContent='📸 صوّر الشاشة واحتفظ فيها، أو ابعت الكود على واتساب وفريق العيادة بيأكدلك موعد استلامها. الجائزة صالحة لمدة 30 يوم من تاريخ الربح، وجائزة وحدة لكل زائر.';s.appendChild(n);
 if(fresh)conf()}
 function openM(){o.hidden=false;tip.hidden=true;try{sessionStorage.setItem('aw_tip','1')}catch(e){}var w=get();if(w)show(w,false);document.getElementById('rwX').focus()}
@@ -555,7 +556,7 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='تأكد من ا
 if(v.whatsapp.replace(/\D/g,'').length<10){er.textContent='تأكد من رقم الواتساب.';return}
 if(!v.consent){er.textContent='لازم توافق على التواصل لنبعتلك الجائزة.';return}
 var w={p:pick(),c:code(),t:Date.now(),reg:1,wa:v.whatsapp};v.prize=w.p;v.prize_code=w.c;bt.disabled=true;bt.textContent='لحظة...';
-fetch('/api/reward',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw 0;put(w);show(w,true);if(window.fbq)fbq('track','Lead')}).catch(function(){bt.disabled=false;bt.textContent='سجّل واستلم جائزتك';er.textContent='صار في مشكلة بالإرسال، جرّب كمان مرة أو راسلنا واتساب على 0956161817.'})});
+fetch('/api/reward',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw 0;put(w);show(w,true);if(window.fbq&&!TM)fbq('track','Lead')}).catch(function(){bt.disabled=false;bt.textContent='سجّل واستلم جائزتك';er.textContent='صار في مشكلة بالإرسال، جرّب كمان مرة أو راسلنا واتساب على 0956161817.'})});
 document.getElementById('rwGo').addEventListener('click',go);document.getElementById('rwBox').addEventListener('click',go);
 setTimeout(function(){var seen=false;try{seen=sessionStorage.getItem('aw_tip')}catch(e){}if(!seen&&o.hidden&&!get()){tip.hidden=false;setTimeout(function(){tip.hidden=true},7000)}},6000);
 })();
