@@ -23,8 +23,9 @@ module.exports = async (req, res) => {
     consent: b.consent === true
   };
   const digits = d.whatsapp.replace(/\D/g, '');
-  if (!d.first_name || !d.last_name || !/^\d{4}-\d{2}-\d{2}$/.test(d.birth_date) ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || digits.length < 9 || !d.area || !d.consent) {
+  if (d.birth_date && !/^\d{4}-\d{2}-\d{2}$/.test(d.birth_date)) d.birth_date = '';
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) d.email = '';
+  if (!d.first_name || digits.length < 9) {
     res.status(400).json({ error: 'invalid' });
     return;
   }
