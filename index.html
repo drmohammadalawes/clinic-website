@@ -483,7 +483,7 @@ function local0(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;
 .rw-card .ad{font-size:13px;color:#5a4f45;margin:4px 0 0;line-height:1.6}
 .rw-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;background:#25a244;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 .rw-card .vd{font-size:14px;font-weight:700;color:#3a2f25;margin:2px 0 4px}.rw-card .vx{color:#c4192d;font-weight:800;margin:4px 0}.rw-n{font-size:12px;color:#7a6e60;margin-top:10px}
-.rw-f{text-align:right}.rw-f[hidden]{display:none!important}.rw-f .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rw-f{text-align:right}.rw-f[hidden]{display:none!important}.rw-ph{display:flex;gap:8px;direction:ltr;margin-top:4px}.rw-ph input{margin-top:0!important;flex:1;min-width:0}.rw-ph select{flex:none;width:132px;min-height:46px;border:1.5px solid #e2d3be;border-radius:12px;padding:0 6px;font:600 13px Almarai,Tahoma,sans-serif;background:#fffcf8;color:#141414;direction:rtl}.rw-f .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rw-f label{display:block;font-size:13px;font-weight:700;color:#3a2f25;margin:0 0 10px}
 .rw-f input[type=text],.rw-f input[type=email],.rw-f input[type=tel],.rw-f input[type=date]{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:46px;border:1.5px solid #e2d3be;border-radius:12px;padding:0 12px;font:500 15px Almarai,Tahoma,sans-serif;background:#fffcf8;color:#141414}
 .rw-f input:focus{outline:none;border-color:#980B1B;box-shadow:0 0 0 3px rgba(152,11,27,.12)}
@@ -503,7 +503,7 @@ function local0(q){var s=q.replace(/[أإآ]/g,'ا');function has(){for(var i=0;
 <form id="rwF" class="rw-f" hidden novalidate><h3>آخر خطوة لتشوف جائزتك 🎁</h3><p style="text-align:center">سجّل معلوماتك، وبتطلعلك جائزتك فوراً.</p>
 <div class="row2"><label>الاسم<input type="text" name="first_name" autocomplete="given-name" required></label><label>الكنية<input type="text" name="last_name" autocomplete="family-name" required></label></div>
 <label>تاريخ الميلاد<input type="date" name="birth_date" required></label>
-<label>رقم الواتساب<input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="مثلاً 0956161817" dir="ltr" required></label>
+<label>رقم الواتساب<span class="rw-ph"><select name="cc" aria-label="مفتاح الدولة"><option value="963">🇸🇾 سوريا +963</option><option value="965">🇰🇼 الكويت +965</option><option value="966">🇸🇦 السعودية +966</option><option value="961">🇱🇧 لبنان +961</option><option value="962">🇯🇴 الأردن +962</option><option value="964">🇮🇶 العراق +964</option><option value="971">🇦🇪 الإمارات +971</option><option value="974">🇶🇦 قطر +974</option><option value="973">🇧🇭 البحرين +973</option><option value="968">🇴🇲 عُمان +968</option><option value="20">🇪🇬 مصر +20</option><option value="90">🇹🇷 تركيا +90</option><option value="49">🇩🇪 ألمانيا +49</option><option value="46">🇸🇪 السويد +46</option><option value="31">🇳🇱 هولندا +31</option><option value="44">🇬🇧 بريطانيا +44</option><option value="1">🇺🇸 أمريكا وكندا +1</option></select><input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel-national" placeholder="مثلاً 0956161817" dir="ltr" required></span></label>
 <label>الإيميل<input type="email" name="email" autocomplete="email" dir="ltr" required></label>
 <label>المنطقة اللي ساكن فيها<input type="text" name="area" placeholder="مثلاً: جديدة عرطوز" required></label>
 <label class="ck"><input type="checkbox" name="consent" required><span>موافق إن عيادة الدكتور محمد العويص تتواصل معي على الواتساب والإيميل بالعروض وتهنئة عيد ميلادي. <a href="privacy.html" target="_blank">سياسة الخصوصية</a></span></label>
@@ -547,11 +547,12 @@ var m=document.createElement('p');m.className='t';m.textContent='سجّلنا م
 var d=document.createElement('span');d.className='cd';d.textContent=w.c;c.appendChild(d);
 var a=document.createElement('p');a.className='ad';a.textContent='جديدة عرطوز البلد، تقاطع شارع الكنيسة مع شارع الجلاء · 0956161817 - 0993798405';c.appendChild(a);s.appendChild(c);
 var n=document.createElement('p');n.className='rw-n';n.textContent='احتفظ برقم مشاركتك. الجائزة صالحة لمدة 30 يوم من تاريخ وصولها، وجائزة وحدة لكل زائر.';s.appendChild(n);if(fresh)conf()}
+(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',m={'Asia/Kuwait':'965','Asia/Riyadh':'966','Asia/Beirut':'961','Asia/Amman':'962','Asia/Baghdad':'964','Asia/Dubai':'971','Asia/Qatar':'974','Asia/Bahrain':'973','Asia/Muscat':'968','Africa/Cairo':'20','Europe/Istanbul':'90','Europe/Berlin':'49','Europe/Stockholm':'46','Europe/Amsterdam':'31','Europe/London':'44'};if(m[z])document.querySelector('#rwF [name=cc]').value=m[z]}catch(e){}})();
 document.getElementById('rwF').addEventListener('submit',function(e){e.preventDefault();var f=this,er=document.getElementById('rwEr'),bt=document.getElementById('rwSend');er.textContent='';
-var v={first_name:f.first_name.value.trim(),last_name:f.last_name.value.trim(),birth_date:f.birth_date.value,email:f.email.value.trim(),whatsapp:f.whatsapp.value.trim(),area:f.area.value.trim(),consent:f.consent.checked};
+var v={first_name:f.first_name.value.trim(),last_name:f.last_name.value.trim(),birth_date:f.birth_date.value,email:f.email.value.trim(),whatsapp:(function(){var r=f.whatsapp.value.trim(),d=r.replace(/\D/g,'');if(/^\+/.test(r)||d.indexOf('00')===0)return '+'+d.replace(/^00/,'');return '+'+f.cc.value+d.replace(/^0+/,'')})(),area:f.area.value.trim(),consent:f.consent.checked};
 if(!v.first_name||!v.last_name||!v.birth_date||!v.area){er.textContent='عبّي كل الخانات لو سمحت.';return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='تأكد من الإيميل.';return}
-if(v.whatsapp.replace(/\D/g,'').length<9){er.textContent='تأكد من رقم الواتساب.';return}
+if(v.whatsapp.replace(/\D/g,'').length<10){er.textContent='تأكد من رقم الواتساب.';return}
 if(!v.consent){er.textContent='لازم توافق على التواصل لنبعتلك الجائزة.';return}
 var w={p:pick(),c:code(),t:Date.now(),reg:1,wa:v.whatsapp};v.prize=w.p;v.prize_code=w.c;bt.disabled=true;bt.textContent='لحظة...';
 fetch('/api/reward',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw 0;put(w);show(w,true);if(window.fbq)fbq('track','Lead')}).catch(function(){bt.disabled=false;bt.textContent='سجّل واستلم جائزتك';er.textContent='صار في مشكلة بالإرسال، جرّب كمان مرة أو راسلنا واتساب على 0956161817.'})});
