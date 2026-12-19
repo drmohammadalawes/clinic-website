@@ -23,6 +23,7 @@ def conv(s):
     return s.replace('من من ', 'من ')
 for p in FILES:
     out = conv(open(os.path.join(HERE, p), encoding='utf-8').read())
+    out = out.replace('__SYP_RATE__', f'{R:g}')  # used by /fx.js, the tap-a-price currency converter
     assert not re.search(r'\d\$', out), p
     open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(out)
 json.dump({'new_syp_per_usd': R, 'old_syp_per_usd': R*100, 'updated': datetime.datetime.utcnow().isoformat()+'Z', 'source': SRC},

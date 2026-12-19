@@ -612,5 +612,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var u=new URL(a.href),t=u.searchParams.get('text');if(t&&t.indexOf('عرفتكم من')>-1)return;u.searchParams.set('text',(t?t+'\n':'مرحباً 👋\n')+'(عرفتكم من: '+s+')');a.href=u.toString()},true);
 var wo=window.open;window.open=function(u){try{if(/wa\.me\/963998675177/.test(u)&&window.awSrc()){var x=new URL(u),t=x.searchParams.get('text')||'';if(t.indexOf('عرفتكم من')<0){x.searchParams.set('text',t+'\n(عرفتكم من: '+window.awSrc()+')');u=x.toString()}}}catch(e){}return wo.apply(window,[u].concat([].slice.call(arguments,1)))};
 })();</script>
+<script src="/fx.js" data-syp="__SYP_RATE__"></script>
 </body>
 </html>
