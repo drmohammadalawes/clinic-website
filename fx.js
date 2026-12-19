@@ -14,7 +14,13 @@
   var css = document.createElement('style');
   css.textContent = '.fxp{cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px}' +
     '.fxp:focus-visible,#fx button:focus-visible{outline:3px solid #B8924A;outline-offset:3px;border-radius:6px}' +
-    '.fxh{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f6ece0;color:#6E0715;font-size:15px;line-height:1.7;font-weight:700}' +
+    '.pl li{flex-wrap:wrap}.pl li b{white-space:normal!important}' + // long prices used to run over the next column on desktop
+    '.fxp::after{content:"💱";display:inline-block;margin-inline-start:5px;font-size:1.05em;text-decoration:none}' +
+    '.fxh{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 18px;padding:16px 18px;border:3px solid #B8924A;border-radius:18px;background:linear-gradient(135deg,#980B1B,#6E0715);color:#fff;font-family:Almarai,Tahoma,sans-serif;line-height:1.55;text-align:right;cursor:pointer;box-shadow:0 10px 24px rgba(110,7,21,.28)}' +
+    '.fxh:focus-visible{outline:3px solid #141414;outline-offset:3px}.fxh i{font-style:normal;font-size:40px;line-height:1}.fxh span{flex:1;min-width:0}' +
+    '.fxh b{display:block;font-size:21px;font-weight:800}.fxh small{display:block;font-size:16px;color:#f7e7cf;margin-top:2px}' +
+    '.fxh em{font-style:normal;font-weight:800;font-size:16px;white-space:nowrap;background:#F4D58D;color:#4a0610;border-radius:12px;padding:10px 14px}' +
+    '@media(max-width:620px){.fxh{flex-wrap:wrap}.fxh em{flex-basis:100%;text-align:center}}' +
     '#fx{border:0;padding:0;width:min(440px,calc(100vw - 24px));max-height:88dvh;border-radius:22px;background:#fff;color:#141414;font-family:Almarai,Tahoma,sans-serif;line-height:1.6;direction:rtl;box-shadow:0 24px 60px rgba(0,0,0,.4)}' +
     '#fx::backdrop{background:rgba(20,5,8,.6)}' +
     '#fx .h{background:#980B1B;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}' +
@@ -93,10 +99,18 @@
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('fxp')) { e.preventDefault(); open(e.target); }
   });
-  [].forEach.call(document.querySelectorAll('.pl'), function (p) {
-    if (!p.querySelector('.fxp')) return;
-    var h = document.createElement('p'); h.className = 'fxh';
-    h.textContent = '💱 بدك تعرف كم بيساوي السعر بالدولار أو بعملتك؟ اضغط على السعر واختار العملة.';
-    p.before(h);
+  // A large banner above every group of prices; tapping it opens the converter on the first price below it.
+  function banner(sec, put) {
+    var first = sec.querySelector('.fxp');
+    if (!first) return;
+    var h = document.createElement('button'); h.type = 'button'; h.className = 'fxh';
+    h.innerHTML = '<i aria-hidden="true">💱</i><span><b>بدك تعرف السعر بالدولار أو بعملتك؟</b><small>اضغط على أي سعر، واختار العملة، وبيطلعلك المبلغ بسعر صرف اليوم</small></span><em>جرّبها الآن</em>';
+    h.onclick = function () { open(first); };
+    put(h);
+  }
+  [].forEach.call(document.querySelectorAll('.pl'), function (p) { banner(p, function (h) { p.before(h); }); });
+  ['smile', 'offers'].forEach(function (id) {
+    var sec = document.getElementById(id), hd = sec && sec.querySelector('.hd');
+    if (hd && !sec.querySelector('.pl')) banner(sec, function (h) { hd.after(h); });
   });
 })();
