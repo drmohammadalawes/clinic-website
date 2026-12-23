@@ -5,7 +5,7 @@ Edit prices and price text ONLY in pricing-src/ (USD, written as 900$), then run
 The live files are overwritten from these masters. This folder is not deployed (.vercelignore)."""
 import re, sys, json, os, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-FILES = ['index.html','hollywood-smile.html','dental-implants.html','orthodontics.html','whitening-cleaning.html','api/chat.js']
+FILES = ['index.html','prices.html','hollywood-smile.html','dental-implants.html','orthodontics.html','whitening-cleaning.html','api/chat.js']
 R = float(sys.argv[1]); SRC = sys.argv[2] if len(sys.argv) > 2 else ''
 def f(n): return f"{int(round(n)):,}"
 def one(a): a = float(a.replace(',', '')); return f"{f(a*R)} ل.س جديدة ({f(a*R*100)} قديمة)"
